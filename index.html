@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>更新1727 - 老程序员转型 AI | 学习与实战路线图</title>
+    <meta name="description" content="为有经验的程序员量身打造的 AI 转型路线图：3 阶段、24 周，从入门到作品落地。" />
+    <style>
+        :root {
+            --bg: #0b1020;
+            --panel: #121936;
+            --muted: #a9b1d6;
+            --text: #e6e9f5;
+            --brand: #6aa4ff;
+            --brand-2: #7cf0c8;
+            --accent: #ffd166;
+            --danger: #ff6b6b;
+            --ok: #4dd4a9;
+            --card: #0f1530;
+            --ring: rgba(122, 164, 255, .4);
+        }
+        * { box-sizing: border-box }
+        html, body { height: 100% }
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: radial-gradient(1200px 600px at 85% -10%, rgba(108,174,255,.25), transparent 60%),
+            radial-gradient(1200px 600px at -5% 15%, rgba(124,240,200,.2), transparent 60%),
+            var(--bg);
+            line-height: 1.65;
+        }
+        a { color: var(--brand) }
+        .container { width: min(1080px, 92vw); margin: 0 auto }
+        header.hero {
+            position: relative; overflow: hidden; padding: 72px 0 48px; text-align:center;
+        }
+        .badge { display:inline-block; padding:6px 10px; border:1px solid rgba(255,255,255,.15); border-radius:999px; color:var(--muted); font-size:.85rem; backdrop-filter: blur(6px); }
+        .title { font-size: clamp(28px, 5vw, 44px); margin: 14px 0 8px; letter-spacing: .3px }
+        .subtitle { color: var(--muted); font-size: clamp(14px, 2.6vw, 18px) }
+        .cta { margin-top: 22px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+        .btn { padding: 12px 18px; border-radius: 14px; border:1px solid rgba(255,255,255,.15); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); color: var(--text); text-decoration:none; font-weight:600; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+        .btn:hover { border-color: var(--ring); box-shadow: 0 6px 28px rgba(106,164,255,.18) }
+        .btn.primary { background: linear-gradient(180deg, rgba(106,164,255,.2), rgba(106,164,255,.08)); border-color: rgba(106,164,255,.35) }
+        .btn.ghost { background: transparent }
+
+        section { padding: 36px 0 }
+        .section-title { font-size: 24px; margin: 0 0 10px }
+        .section-desc { color: var(--muted); margin: 0 0 18px }
+
+        .grid { display: grid; gap: 16px }
+        .grid.cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }
+
+        .card { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 18px; box-shadow: 0 8px 30px rgba(0,0,0,.18) }
+        .card h3 { margin: 0 0 8px; font-size: 18px }
+        .card p, .card li { color: var(--muted) }
+
+        .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 8px }
+        .kpis .kpi { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 14px }
+        .kpi .num { font-weight: 800; font-size: 22px; color: var(--brand-2) }
+        .kpi .lbl { color: var(--muted); font-size: 13px }
+
+        /* Timeline */
+        .timeline { position: relative; margin: 6px 0; }
+        .timeline:before { content:""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--brand), transparent) }
+        .step { position: relative; margin-left: 28px; padding: 12px 14px; border-radius: 14px; border:1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); box-shadow: 0 6px 24px rgba(0,0,0,.16); }
+        .step:before { content:""; position: absolute; left: -19px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,209,102,.28) }
+        .step h4 { margin: 0 0 6px; font-size: 16px }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; overflow:hidden; border-radius: 14px; border:1px solid rgba(255,255,255,.08); box-shadow: 0 8px 30px rgba(0,0,0,.18) }
+        th, td { padding: 12px 14px; border-bottom: 1px dashed rgba(255,255,255,.08) }
+        th { text-align:left; font-weight:700; color: #dfe6ff; background: rgba(106,164,255,.08) }
+        tr:last-child td { border-bottom: none }
+
+        .note { font-size: 14px; color: var(--muted) }
+
+        footer { padding: 36px 0 64px; color: var(--muted); text-align:center }
+
+        /* Utilities */
+        .pill { display:inline-block; padding: 2px 8px; font-size: 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); color: var(--muted) }
+        .ok { color: var(--ok) }
+
+        /* Back to top */
+        #toTop { position: fixed; right: 20px; bottom: 20px; padding: 10px 12px; border-radius: 999px; border:1px solid rgba(255,255,255,.12); background: rgba(15,22,48,.86); color: var(--text); cursor: pointer; display:none }
+        #toTop:hover { border-color: var(--ring) }
+
+        @media print {
+            body { background: #fff; color: #111 }
+            header.hero { box-shadow: none }
+            .btn, #toTop { display: none !important }
+            .card, .step, table { box-shadow: none }
+        }
+    </style>
+</head>
+<body>
+<header class="hero container">
+    <span class="badge">老程序员转型 AI · 学习与实战路线图</span>
+    <h1 class="title">从“被替代焦虑”到“AI 应用开发者”</h1>
+    <p class="subtitle">3 个阶段 · 24 周，做出作品、拿到机会、建立个人品牌</p>
+    <div class="cta">
+        <a class="btn primary" href="#overview">开始阅读</a>
+        <a class="btn ghost" href="#phase1">阶段一</a>
+        <a class="btn ghost" href="#phase2">阶段二</a>
+        <a class="btn ghost" href="#phase3">阶段三</a>
+        <a class="btn" href="#roadmap">路线总览</a>
+    </div>
+    <div class="kpis container">
+        <div class="kpi"><div class="num">3</div><div class="lbl">阶段</div></div>
+        <div class="kpi"><div class="num">24 周</div><div class="lbl">整体周期</div></div>
+        <div class="kpi"><div class="num">≥2</div><div class="lbl">开源作品</div></div>
+        <div class="kpi"><div class="num">1</div><div class="lbl">对外展示产品</div></div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Overview -->
+    <section id="overview">
+        <h2 class="section-title">转型定位</h2>
+        <p class="section-desc">不要和 AI 抢“写业务代码”的工作，而是升级为 <strong>AI 驯兽师 / 系统整合者 / AI 应用开发者</strong>。核心能力：提示工程、代码审阅、系统集成、以作品为导向的交付。</p>
+        <div class="grid cards">
+            <article class="card">
+                <h3>心态转型</h3>
+                <ul>
+                    <li>从“自己写代码” → “驱动 AI 写代码”</li>
+                    <li>强调 <span class="pill">Prompt 工程</span> + <span class="pill">代码审核</span> + <span class="pill">集成交付</span></li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>3 条可行路径</h3>
+                <ul>
+                    <li>副业：AI 工具 + 自媒体</li>
+                    <li>创业：AI + 现有技能（自动化 / 工具 / SaaS）</li>
+                    <li>就业：AI 应用工程 / Agent 与 RPA</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>阶段产出</h3>
+                <ul>
+                    <li>开源 Demo ≥ 1</li>
+                    <li>能跑的展示产品 ≥ 1</li>
+                    <li>个人品牌与方向明确</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- Phase 1 -->
+    <section id="phase1">
+        <h2 class="section-title">阶段一：AI 入门与工具熟悉（第 1–4 周）</h2>
+        <p class="section-desc">目标：快速补齐 AI 编程基础，学会“让 AI 帮你写代码”。</p>
+        <div class="timeline">
+            <div class="step">
+                <h4>第 1 周 · 打好 Python 基础</h4>
+                <ul>
+                    <li>熟悉库：<code>requests</code>、<code>pandas</code>、<code>numpy</code>、<code>matplotlib</code></li>
+                    <li>练习：文件处理、小爬虫、小脚本</li>
+                    <li>用 ChatGPT 做结对编程</li>
+                </ul>
+            </div>
+            <div class="step">
+                <h4>第 2–3 周 · 掌握 AI 接口调用</h4>
+                <ul>
+                    <li>OpenAI API / HuggingFace Inference</li>
+                    <li>小项目：文本总结器、问答机器人、AI 自动写周报</li>
+                </ul>
+            </div>
+            <div class="step">
+                <h4>第 4 周 · Prompt 工程</h4>
+                <ul>
+                    <li>系统提示、少样本提示、工具调用提示</li>
+                    <li>输出：10 个“编程助理 Prompt”最佳实践</li>
+                </ul>
+            </div>
+        </div>
+        <p class="note">阶段产出：一个可展示的 GitHub 项目（如“AI 自动生成日报”） + Prompt 工程笔记</p>
+    </section>
+
+    <!-- Phase 2 -->
+    <section id="phase2">
+        <h2 class="section-title">阶段二：AI 应用开发与作品打磨（第 5–12 周）</h2>
+        <p class="section-desc">目标：做出能展示的作品，结合你“老程序员”的特长。</p>
+        <div class="timeline">
+            <div class="step">
+                <h4>第 5–6 周 · 学习 AI 应用框架</h4>
+                <ul>
+                    <li>LangChain：对话式 Agent 与工具调用</li>
+                    <li>Gradio / Streamlit：快速做 Web Demo</li>
+                    <li>Function Calling：让模型调用你的函数</li>
+                </ul>
+            </div>
+            <div class="step">
+                <h4>第 7–9 周 · 做一个小而美的应用</h4>
+                <ul>
+                    <li>AI + 自动化工具（智能宏 / 游戏助手）</li>
+                    <li>AI + Web 插件（翻译 + 总结）</li>
+                    <li>AI + 办公场景（Excel → 报表 + 图表）</li>
+                </ul>
+            </div>
+            <div class="step">
+                <h4>第 10–12 周 · 打磨与开源</h4>
+                <ul>
+                    <li>完善 README / 演示视频</li>
+                    <li>发布到 GitHub / 录制 B 站或抖音</li>
+                </ul>
+            </div>
+        </div>
+        <p class="note">阶段产出：可运行 Demo ≥ 1（他人可复现）+ 开源仓库</p>
+    </section>
+
+    <!-- Phase 3 -->
+    <section id="phase3">
+        <h2 class="section-title">阶段三：转型与落地（第 13–24 周）</h2>
+        <p class="section-desc">目标：确定路径 → 副业 / 就业 / 创业，并形成稳定输出。</p>
+        <div class="timeline">
+            <div class="step">
+                <h4>第 13–16 周 · 作品升级</h4>
+                <ul>
+                    <li>完善输入、UI、数据存储</li>
+                    <li>部署到 HuggingFace Space 或自有服务器</li>
+                </ul>
+            </div>
+            <div class="step">
+                <h4>第 17–20 周 · 打造个人品牌</h4>
+                <ul>
+                    <li>周更：学习笔记 / 里程碑 / 复盘</li>
+                    <li>形成“老程序员转型 AI”的人设标签</li>
+                </ul>
+            </div>
+            <div class="step">
+                <h4>第 21–24 周 · 路径选择</h4>
+                <ul>
+                    <li><span class="ok">副业</span>：脚本 / 插件 / 课程 变现</li>
+                    <li><span class="ok">就业</span>：AI 应用工程 / Agent & RPA</li>
+                    <li><span class="ok">创业</span>：垂直 SaaS（游戏工具 / 办公）</li>
+                </ul>
+            </div>
+        </div>
+        <p class="note">阶段产出：可展示的完整产品 ≥ 1 + 明确的职业/副业方向</p>
+    </section>
+
+    <!-- Roadmap Table -->
+    <section id="roadmap">
+        <h2 class="section-title">路线总览</h2>
+        <p class="section-desc">一页看懂 24 周路线图与关键产出。</p>
+        <div style="overflow:auto">
+            <table>
+                <thead>
+                <tr>
+                    <th>时间</th>
+                    <th>学习重点</th>
+                    <th>产出</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>第 1–4 周</td>
+                    <td>Python、API、Prompt 工程</td>
+                    <td>AI 日报工具 + Prompt 笔记</td>
+                </tr>
+                <tr>
+                    <td>第 5–12 周</td>
+                    <td>LangChain、Gradio、应用开发</td>
+                    <td>可运行 Demo + GitHub</td>
+                </tr>
+                <tr>
+                    <td>第 13–16 周</td>
+                    <td>升级作品，完善功能</td>
+                    <td>Beta 版工具</td>
+                </tr>
+                <tr>
+                    <td>第 17–20 周</td>
+                    <td>个人品牌输出</td>
+                    <td>博客 / 视频 / 公众号</td>
+                </tr>
+                <tr>
+                    <td>第 21–24 周</td>
+                    <td>明确职业/副业方向</td>
+                    <td>产品 / 简历 / 创业雏形</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Tips -->
+    <section>
+        <h2 class="section-title">实用建议</h2>
+        <div class="grid cards">
+            <article class="card">
+                <h3>时间管理</h3>
+                <ul>
+                    <li>固定“学习 90 分钟 + 复盘 15 分钟”节奏</li>
+                    <li>每周至少一次对外输出（文章/视频/项目更新）</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>代码策略</h3>
+                <ul>
+                    <li>把 AI 当“结对程序员”，先写测试再补实现</li>
+                    <li>重点练习：函数调用、工具集成、错误恢复</li>
+                </ul>
+            </article>
+            <article class="card">
+                <h3>求职/变现</h3>
+                <ul>
+                    <li>展示作品 > 背景履历</li>
+                    <li>岗位关键词：<em>AI 应用、Agent、RPA、集成工程</em></li>
+                </ul>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 老程序员转型 AI · 学习与实战路线图</p>
+        <p class="note">皖ICP备14017708号-3</p>
+    </div>
+</footer>
+
+<button id="toTop" aria-label="返回顶部">↑</button>
+
+<script>
+    // smooth scroll for internal anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const id = a.getAttribute('href');
+            const el = document.querySelector(id);
+            if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+    // back to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+        toTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
